@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import bgVideo from "../../../assets/videos/bg-web.mp4";
-import bgPoster from "../../../assets/videos/bg-poster.jpg";
+import bgVideo from "../../../assets/videos/bg.mp4";
+import bgPoster from "../../../assets/images/bg-poster.webp";
 gsap.registerPlugin(useGSAP);
 
 export default function Hero() {
