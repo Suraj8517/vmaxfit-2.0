@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import bgVideo from "../../../assets/videos/bg.mp4";
+import bgVideo from "../../../assets/videos/bg-web.mp4";
+import bgPoster from "../../../assets/videos/bg-poster.jpg";
 gsap.registerPlugin(useGSAP);
 
 export default function Hero() {
@@ -11,7 +12,6 @@ export default function Hero() {
   const [paused, setPaused] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
-  const [hasVideo, setHasVideo] = useState(true);
 
   useGSAP(
     () => {
@@ -41,28 +41,37 @@ export default function Hero() {
   useGSAP(
     () => {
       zoom.current?.paused(paused);
-      if (paused) video.current?.pause();
-      else video.current?.play().catch(() => setPaused(true));
+      const el = video.current;
+      if (!el) return;
+
+      if (paused) {
+        el.pause();
+      } else {
+        el.muted = true; // autoplay requires muted
+        el.play().catch((err) => {
+          if (err.name === "NotAllowedError") setPaused(true); // browser blocked it
+        });
+      }
     },
     { dependencies: [paused] }
   );
 
   return (
     <section ref={root} className="relative min-h-[max(660px,95svh)] overflow-hidden text-white">
-      {/* The gradient shows if the video fails to load */}
+      {/* The gradient shows if the video and poster both fail to load */}
       <div className="js-media absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,#7a5a40,#241c18_55%,#0a0a0a)]">
-        {hasVideo && (
-          <video
-            ref={video}
-            className="h-full w-full object-cover"
-            src={bgVideo}
-            muted
-            loop
-            playsInline
-            autoPlay={!paused}
-            onError={() => setHasVideo(false)}
-          />
-        )}
+        <video
+          ref={video}
+          className="h-full w-full object-cover"
+          src={bgVideo}
+          poster={bgPoster}
+          preload="auto"
+          muted
+          loop
+          playsInline
+          autoPlay={!paused}
+          onError={(e) => console.warn("Video error:", e.currentTarget.error)}
+        />
       </div>
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -80,7 +89,6 @@ export default function Hero() {
       </button>
 
       <div className="relative flex min-h-[inherit] max-w-5xl flex-col justify-end px-6 pb-16 pt-24 sm:px-[10%] lg:ml-[8%] lg:px-[4%]">
-        
         <h1 className="mt-2 text-[clamp(2.5rem,4.2vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em]">
           {["Your Holistic", "Wellness Partner"].map((line) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
@@ -88,7 +96,7 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-  <p className="js-text mt-4 text-xl font-medium text-brand sm:text-2xl">
+        <p className="js-text mt-4 text-xl font-medium text-brand sm:text-2xl">
           Simple. Personalised. Sustainable
         </p>
         <div className="js-cta mt-8">
