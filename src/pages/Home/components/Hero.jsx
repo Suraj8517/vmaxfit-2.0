@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import bgVideo from "../../../assets/videos/bg.mp4";
 import bgPoster from "../../../assets/images/bg-poster.webp";
+import logo from "../../../assets/images/logo.png";
 gsap.registerPlugin(useGSAP);
 
 export default function Hero() {
@@ -81,7 +82,7 @@ export default function Hero() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? "Play background motion" : "Pause background motion"}
-        className="absolute right-6 top-6 grid size-11 cursor-pointer place-items-center rounded-full bg-white/80 text-neutral-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="absolute right-6 top-6 z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-white/80 text-neutral-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
           {paused ? <path d="M7 4l13 8-13 8z" /> : <path d="M6 5h4v14H6zM14 5h4v14h-4z" />}
@@ -89,7 +90,11 @@ export default function Hero() {
       </button>
 
       <div className="relative flex min-h-[inherit] max-w-5xl flex-col justify-end px-6 pb-16 pt-24 sm:px-[10%] lg:ml-[8%] lg:px-[4%]">
-        <h1 className="mt-2 text-[clamp(2.5rem,4.2vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em]">
+        <div className="js-brand flex items-center gap-0.5 text-2xl sm:text-3xl">
+          <img src={logo} alt="" className="h-[.9em] w-auto brightness-0 invert" />
+          <span className="font-light leading-none tracking-[-0.02em] text-xl">VMax</span>
+        </div>
+        <h1 className="mt-3 text-[clamp(2.5rem,5.2vw,6rem)] font-bold leading-[0.8] tracking-[-0.035em]">
           {["Your Holistic", "Wellness Partner"].map((line) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <span className="js-line block">{line}</span>

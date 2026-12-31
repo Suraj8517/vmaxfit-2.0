@@ -3,6 +3,7 @@ import AppSection from "./components/AppSection.jsx";
 import FeatureSection from "./components/FeatureSection.jsx";
 import Hero from "./components/Hero.jsx";
 import Stats from "./components/Stats.jsx";
+import TestimonialSection from "./components/Testimonial.jsx";
 import TextSection from "./components/TextSection.jsx";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <FeatureSection/>
         <AppSection />
       </ScrollLine>
+      <TestimonialSection/>
     </main>
   );
 }
