@@ -67,6 +67,7 @@ export default function ScrollLine({ children }) {
   }, []);
 
   const { end } = size;
+  const mobile = size.w < 768;
   const shapes = LINES.map((config) => buildPath(config, size));
   const key = shapes.join();
 
@@ -96,7 +97,7 @@ export default function ScrollLine({ children }) {
         line.style.strokeDasharray = `${Math.max(low - tail, 0)} ${total}`;
         line.style.strokeDashoffset = -tail;
         // Thin near the dot so each line fits inside it
-        const thin = Math.min(width, 14);
+      const thin = Math.min(width, mobile ? 8 : 14);
         line.style.strokeWidth = end
           ? thin + (width - thin) * Math.min((total - low) / 600, 1)
           : width;
@@ -136,7 +137,7 @@ export default function ScrollLine({ children }) {
             ref={stop}
             cx={end.x}
             cy={end.y}
-            r="9"
+            r={mobile ? 5 : 9}
             className="fill-gray-400 transition-transform duration-300 [transform-box:fill-box] [transform-origin:center]"
           />
         )}
