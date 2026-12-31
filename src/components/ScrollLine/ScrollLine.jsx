@@ -30,7 +30,7 @@ function buildPath({ skip, mirror }, { w, h, end }) {
   if (end) {
     // All lines meet close to the dot. Smaller MEET values keep them apart longer.
     const MEET_X = 180; // px to the right of the dot
-    const MEET_Y = 80; // px above the dot
+    const MEET_Y = 380; // px above the dot
     const meetX = end.x + MEET_X;
     const meetY = end.y - MEET_Y;
     d += ` C ${x} ${y + (meetY - y) * 0.55}, ${meetX} ${meetY - 120}, ${meetX} ${meetY}`;
@@ -125,7 +125,7 @@ export default function ScrollLine({ children }) {
             key={i}
             ref={(node) => (paths.current[i] = node)}
             d={shapes[i]}
-            className="fill-none stroke-gray-100"
+            className="fill-none stroke-gray-200"
             strokeWidth={width}
             strokeOpacity={opacity}
             strokeLinecap="round"

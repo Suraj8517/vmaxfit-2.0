@@ -63,7 +63,9 @@ export default function AppSection() {
             {phoneImage && (
               <img src={phoneImage} alt="App workout screen" className="h-full w-full object-cover object-top" />
             )}
-            <div className="absolute left-1/2 top-2 h-5 w-16 -translate-x-1/2 rounded-full bg-gray-300 md:h-7 md:w-24" />
+            <div className="absolute left-1/2 top-1 h-3 w-10 -translate-x-1/2 rounded-full  bg-[#1a1919] md:h-6 md:w-20" />
+                        <div className="absolute left-1/2 md:left-28.5 md:top-1.5 h-5 w-5 -translate-x-1/2 rounded-full  bg-black md:h-5 md:w-5" />
+
           </div>
         </div>
 
