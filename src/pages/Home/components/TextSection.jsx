@@ -38,7 +38,7 @@ export default function TextSection() {
     <section className="px-6 py-20 md:py-22">
       <div
         ref={ref}
-        className={`mx-auto max-w-[62rem] space-y-10 text-center text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-muted md:space-y-12 md:text-[2.125rem] ${
+        className={`mx-auto max-w-[62rem] space-y-10 text-center text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-black md:space-y-12 md:text-[2.125rem] ${
           visible ? "is-visible" : ""
         }`}
       >

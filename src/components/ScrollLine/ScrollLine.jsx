@@ -29,7 +29,7 @@ function buildPath({ skip, mirror }, { w, h, end }) {
 
   if (end) {
     // All lines meet close to the dot. Smaller MEET values keep them apart longer.
-    const MEET_X = 250; // px to the right of the dot
+    const MEET_X = 180; // px to the right of the dot
     const MEET_Y = 90; // px above the dot
     const meetX = end.x + MEET_X;
     const meetY = end.y - MEET_Y;
