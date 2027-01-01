@@ -1,6 +1,6 @@
 import ScrollLine from "../../components/ScrollLine/ScrollLine.jsx";
 import AppSection from "./components/AppSection.jsx";
-import FeatureSection from "./components/FeatureSection.jsx";
+import FeatureSection from "./components/FeatureSection/FeatureSection.jsx";
 import Hero from "./components/Hero.jsx";
 import BrandSection from "./components/OurBrand.jsx";
 import Stats from "./components/Stats.jsx";
