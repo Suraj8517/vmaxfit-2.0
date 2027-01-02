@@ -1,4 +1,8 @@
 import { ArrowUpRight, ChartNoAxesCombined, Megaphone, TrendingUp, Users } from "lucide-react";
+import insights from "../../assets/images/partner/insights.webp"
+import growth from "../../assets/images/partner/growth.webp"
+import partner from "../../assets/images/partner/partner.webp"
+import brand from "../../assets/images/partner/brand.webp"
 
 // "image" is optional: import a photo and set it on any tile
 const benefits = [
@@ -7,28 +11,28 @@ const benefits = [
     text: "Unrestricted access to VMax market insights, performance reports and industry use-cases.",
     Icon: ChartNoAxesCombined,
     style: "lg:col-span-7 bg-[#F5F5F7] text-neutral-950",
-    image: null,
+    image: insights,
   },
   {
     title: "Growth opportunities",
     text: "Access fitness and wellness market snapshots, audience trends and growth opportunities.",
     Icon: TrendingUp,
     style: "lg:col-span-5 bg-[#F5F5F7] text-neutral-950",
-    image: null,
+    image: growth,
   },
   {
     title: "Brand visibility",
     text: "Increase visibility for your brand, programs and campaigns through the VMax website, newsletters and partner communications.",
     Icon: Megaphone,
     style: "lg:col-span-5 bg-[#F5F5F7] text-neutral-950",
-    image: null,
+    image: brand,
   },
   {
     title: "Partner network",
     text: "Leverage the VMax platform to bring high-impact wellness and performance initiatives to the forefront for a growing network of fitness brands, studios, coaches and corporate partners.",
     Icon: Users,
     style: "lg:col-span-7 bg-[#F5F5F7] text-neutral-950",
-    image: null,
+    image: partner,
   },
 ];
 

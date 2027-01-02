@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 
-// Change these to match your pages or section ids
+// These must match the paths in your router
 const links = [
   { label: "Home", href: "/" },
-  { label: "Brands", href: "#brands" },
-  { label: "Partners", href: "#partners" },
-  { label: "Contact", href: "#contact" },
+  { label: "Our Team", href: "/our-team" },
+  {
+    label: "Partnership",
+    children: [{ label: "List of Members", href: "/list-of-members" }],
+  },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact us", href: "/contact-us" },
 ];
 
 export default function Header() {
@@ -40,11 +45,11 @@ export default function Header() {
             scrolled ? "h-16 pl-6 pr-2" : "h-20 px-5"
           }`}
         >
-          <a href="/" aria-label="VMax home" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-black">
+          <Link to="/" aria-label="VMax home" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-black">
             <img src={logo} alt="VMax" className="h-8 w-8 object-contain" />
-          </a>
+          </Link>
 
-          <nav aria-label="Main" onMouseLeave={() => setHover(null)} className="relative hidden items-center md:flex">
+          <nav aria-label="Main" onMouseLeave={() => setHover(null)} className="relative hidden items-center lg:flex">
             {/* Highlight that slides under the hovered link */}
             <span
               aria-hidden="true"
@@ -53,35 +58,52 @@ export default function Header() {
               }`}
               style={{ transform: `translateX(${(hover ?? 0) * 100}%)` }}
             />
-            {links.map(({ label, href }, i) => (
-              <a
-                key={label}
-                href={href}
-                onMouseEnter={() => setHover(i)}
-                className="relative w-28 py-2 text-center text-[0.95rem] font-medium text-neutral-800"
-              >
-                <span className="relative">{label}</span>
-              </a>
+            {links.map(({ label, href, children }, i) => (
+              <div key={label} onMouseEnter={() => setHover(i)} className="group relative w-28">
+                {href ? (
+                  <NavLink to={href} end className="flex items-center justify-center gap-1 py-2 text-[0.95rem] font-medium text-neutral-800 aria-[current=page]:font-bold aria-[current=page]:text-red-700">
+                  {label}
+                  {children && <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" aria-hidden="true" />}
+                </NavLink>
+                ) : (
+                  <button type="button" className="flex w-full items-center justify-center gap-1 py-2 text-[0.95rem] font-medium text-neutral-800">
+                    {label}
+                    <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                  </button>
+                )}
+                {children && (
+                  // pt-3 bridges the gap so the menu stays open while the mouse moves to it
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="w-48 rounded-2xl border border-neutral-200 bg-white p-2 shadow-lg">
+                      {children.map((child) => (
+                        <NavLink key={child.label} to={child.href} onClick={(e) => e.currentTarget.blur()} className="block rounded-xl px-4 py-2.5 text-sm font-medium text-neutral-800 hover:bg-neutral-100">
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="#partners"
+            <Link
+              to="/contact-us"
               className="group hidden items-center gap-3 rounded-full bg-neutral-900 py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 sm:flex"
             >
               Join the network
               <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-neutral-900 transition-transform group-hover:rotate-45">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-12 w-12 place-items-center rounded-full bg-neutral-100 text-neutral-900 md:hidden"
+              className="grid h-12 w-12 place-items-center rounded-full bg-neutral-100 text-neutral-900 lg:hidden"
             >
               {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
@@ -89,15 +111,26 @@ export default function Header() {
         </div>
 
         {open && (
-          <nav id="mobile-menu" aria-label="Mobile" className="px-6 pb-5 md:hidden">
-            {links.map(({ label, href }) => (
-              <a key={label} href={href} onClick={close} className="block border-t border-neutral-100 py-4 text-xl font-semibold text-neutral-900">
-                {label}
-              </a>
+          <nav id="mobile-menu" aria-label="Mobile" className="px-6 pb-5 lg:hidden">
+            {links.map(({ label, href, children }) => (
+              <div key={label} className="border-t border-neutral-100">
+                {href ? (
+                  <NavLink to={href} end onClick={close} className="block py-4 text-xl font-semibold text-neutral-900">
+                  {label}
+                </NavLink>
+                ) : (
+                  <p className="py-4 text-xl font-semibold text-neutral-900">{label}</p>
+                )}
+                {children?.map((child) => (
+                  <NavLink key={child.label} to={child.href} onClick={close} className="block pb-4 pl-4 font-medium text-neutral-600">
+                    {child.label}
+                  </NavLink>
+                ))}
+              </div>
             ))}
-            <a href="#partners" onClick={close} className="mt-2 block rounded-full bg-neutral-900 py-3.5 text-center font-semibold text-white sm:hidden">
+            <Link to="/contact-us" onClick={close} className="mt-2 block rounded-full bg-neutral-900 py-3.5 text-center font-semibold text-white sm:hidden">
               Join the network
-            </a>
+            </Link>
           </nav>
         )}
       </div>
